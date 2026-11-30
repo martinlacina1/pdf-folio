@@ -14,6 +14,8 @@
   --text-3: #9a968e;
   --line: rgba(20, 18, 14, 0.08);
   --line-strong: rgba(20, 18, 14, 0.14);
+  --scrollbar-thumb: rgba(20, 18, 14, 0.4);
+  --scrollbar-track: rgba(20, 18, 14, 0.06);
   --accent: #e5533d;
   --accent-soft: rgba(229, 83, 61, 0.12);
   --accent-text: #c63d28;
@@ -44,6 +46,8 @@
   --text-3: #6f6c67;
   --line: rgba(255, 255, 255, 0.07);
   --line-strong: rgba(255, 255, 255, 0.13);
+  --scrollbar-thumb: rgba(255, 255, 255, 0.42);
+  --scrollbar-track: rgba(255, 255, 255, 0.06);
   --accent: #f0664f;
   --accent-soft: rgba(240, 102, 79, 0.16);
   --accent-text: #ff8a75;
@@ -560,8 +564,9 @@ kbd {
   inset: 0;
   overflow: auto;
   outline: none;
-  scrollbar-width: thin;
-  scrollbar-color: var(--line-strong) transparent;
+  /* Full width and clearly visible: long documents need a scrollbar that's easy to find and grab. */
+  scrollbar-width: auto;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
 }
 /* The same small margin above and below the pages as beside them. It's a border of the scrolling box, which
    pdf.js leaves out of the height it fits "Fit page" into, so a fitted page fits without scrolling.
