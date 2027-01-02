@@ -1,0 +1,15 @@
+export default {
+  "Digital signatures": "Ψηφιακές υπογραφές",
+  "Signed data verified": "Επαληθεύτηκαν τα υπογεγραμμένα δεδομένα",
+  "Invalid signature": "Μη έγκυρη υπογραφή",
+  "Unable to verify": "Αδύνατη η επαλήθευση",
+  "Later changes": "Μεταγενέστερες αλλαγές",
+  "Trusted system CA": "Έμπιστη αρχή πιστοποίησης συστήματος",
+  "Revocation": "Ανάκληση",
+  "Revoked": "Ανακλήθηκε",
+  "Not revoked": "Δεν ανακλήθηκε",
+  "Download revocation lists": "Λήψη λιστών ανάκλησης",
+  "Issuer": "Εκδότης",
+  "Certificate validity": "Ισχύς πιστοποιητικού",
+  "Serial number": "Σειριακός αριθμός",
+};

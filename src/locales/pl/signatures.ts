@@ -1,0 +1,15 @@
+export default {
+  "Digital signatures": "Podpisy cyfrowe",
+  "Signed data verified": "Zweryfikowano podpisane dane",
+  "Invalid signature": "Nieprawidłowy podpis",
+  "Unable to verify": "Nie można zweryfikować",
+  "Later changes": "Późniejsze zmiany",
+  "Trusted system CA": "Zaufany urząd certyfikacji systemu",
+  "Revocation": "Unieważnienie",
+  "Revoked": "Unieważniony",
+  "Not revoked": "Nieunieważniony",
+  "Download revocation lists": "Pobierz listy unieważnionych certyfikatów",
+  "Issuer": "Wystawca",
+  "Certificate validity": "Ważność certyfikatu",
+  "Serial number": "Numer seryjny",
+};

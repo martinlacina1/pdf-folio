@@ -1,0 +1,15 @@
+export default {
+  "Digital signatures": "Digitális aláírások",
+  "Signed data verified": "Aláírt adatok ellenőrizve",
+  "Invalid signature": "Érvénytelen aláírás",
+  "Unable to verify": "Nem ellenőrizhető",
+  "Later changes": "Későbbi módosítások",
+  "Trusted system CA": "A rendszer megbízható hitelesítésszolgáltatója",
+  "Revocation": "Visszavonás",
+  "Revoked": "Visszavonva",
+  "Not revoked": "Nincs visszavonva",
+  "Download revocation lists": "Visszavonási listák letöltése",
+  "Issuer": "Kibocsátó",
+  "Certificate validity": "Tanúsítvány érvényessége",
+  "Serial number": "Sorozatszám",
+};

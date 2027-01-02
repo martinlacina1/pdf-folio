@@ -1,0 +1,17 @@
+.digital-signatures {
+  flex: none;
+  background: var(--surface);
+  color: var(--text-2);
+  border-bottom: 1px solid var(--line-strong);
+  font-size: 13px;
+}
+.digital-signatures summary { padding: 8px 18px; cursor: pointer; }
+.digital-signatures summary:hover { background: var(--line); }
+.digital-signatures strong { color: var(--text); }
+.digital-signatures span, .digital-signatures small { margin-inline-start: 14px; }
+.digital-signatures .sig-warning { color: var(--accent-text); font-weight: 600; }
+.sig-list { max-height: 34vh; overflow: auto; padding: 0 18px; user-select: text; overflow-wrap: anywhere; }
+.sig-list p { margin: 0 0 10px; }
+.sig-list article { border-top: 1px solid var(--line); padding: 12px 0; line-height: 1.5; }
+.sig-list dl { display: grid; grid-template-columns: minmax(0, 13em) 1fr; gap: 2px 12px; margin: 6px 0 0; }
+.sig-list dd { margin: 0; color: var(--text); }

@@ -1,0 +1,15 @@
+export default {
+  "Digital signatures": "Digitale signaturer",
+  "Signed data verified": "Signerede data bekræftet",
+  "Invalid signature": "Ugyldig signatur",
+  "Unable to verify": "Kan ikke bekræftes",
+  "Later changes": "Senere ændringer",
+  "Trusted system CA": "Systemets betroede certifikatudsteder",
+  "Revocation": "Tilbagekaldelse",
+  "Revoked": "Tilbagekaldt",
+  "Not revoked": "Ikke tilbagekaldt",
+  "Download revocation lists": "Hent tilbagekaldelseslister",
+  "Issuer": "Udsteder",
+  "Certificate validity": "Certifikatets gyldighed",
+  "Serial number": "Serienummer",
+};

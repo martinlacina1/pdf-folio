@@ -519,6 +519,37 @@ function pdfNameFromResponse(url, disposition) {
   return safePdfName(name, url.hostname);
 }
 
+// Distribution points come from the document. Use the same pinned network guard as
+// downloads, with no local grants, redirects, cookies or credentials.
+async function downloadCrl(address) {
+  if (typeof address !== "string" || address.length > 2048) return null;
+  const url = new URL(address);
+  if (!["http:", "https:"].includes(url.protocol) || url.username || url.password || url.port) return null;
+  const ses = session.fromPartition(`folio-crl-${crypto.randomUUID()}`);
+  const guard = await guardSession(ses, session.defaultSession);
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 12000);
+  try {
+    const response = await ses.fetch(url.href, { credentials: "omit", redirect: "error", cache: "no-store",
+      signal: controller.signal, headers: { Accept: "application/pkix-crl, application/octet-stream" } });
+    if (!response.ok || !response.body) return null;
+    const reader = response.body.getReader();
+    const chunks = [];
+    let size = 0;
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) return Buffer.concat(chunks);
+      size += value.length;
+      if (size > 8 * 1024 * 1024) return null;
+      chunks.push(value);
+    }
+  } finally {
+    clearTimeout(timer);
+    controller.abort();
+    guard.close();
+  }
+}
+
 // Desktop PDF downloads use the same pinned network policy as webpage capture.
 // Resolves to { name, data } or { error } (error text is shown to the user as-is).
 async function downloadPdf(url, approvedLocal) {
@@ -621,6 +652,13 @@ if (!app.requestSingleInstanceLock()) {
       if (isTrustedSender(event)) listener(event, ...args);
     });
 
+    handle("folio:certificate-roots", () => require("node:tls").getCACertificates("system").flatMap(pem => {
+      try {
+        const cert = new crypto.X509Certificate(pem);
+        return cert.ca ? [cert.raw] : [];
+      } catch { return []; }
+    }));
+    handle("folio:certificate-crl", (_event, url) => downloadCrl(url).catch(() => null));
     ai.register(handle, (channel, payload) => win?.webContents.send(channel, payload));
 
     handle("folio:ready", () => {

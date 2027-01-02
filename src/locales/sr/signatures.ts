@@ -1,0 +1,15 @@
+export default {
+  "Digital signatures": "Digitalni potpisi",
+  "Signed data verified": "Potpisani podaci su provereni",
+  "Invalid signature": "Nevažeći potpis",
+  "Unable to verify": "Provera nije moguća",
+  "Later changes": "Naknadne izmene",
+  "Trusted system CA": "Pouzdano sertifikaciono telo sistema",
+  "Revocation": "Opoziv",
+  "Revoked": "Opozvan",
+  "Not revoked": "Nije opozvan",
+  "Download revocation lists": "Preuzmi liste opozvanih sertifikata",
+  "Issuer": "Izdavalac",
+  "Certificate validity": "Važenje sertifikata",
+  "Serial number": "Serijski broj",
+};

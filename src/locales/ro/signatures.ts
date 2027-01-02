@@ -1,0 +1,15 @@
+export default {
+  "Digital signatures": "Semnături digitale",
+  "Signed data verified": "Date semnate verificate",
+  "Invalid signature": "Semnătură nevalidă",
+  "Unable to verify": "Verificare imposibilă",
+  "Later changes": "Modificări ulterioare",
+  "Trusted system CA": "Autoritate de încredere a sistemului",
+  "Revocation": "Revocare",
+  "Revoked": "Revocat",
+  "Not revoked": "Nerevocat",
+  "Download revocation lists": "Descarcă listele de revocare",
+  "Issuer": "Emitent",
+  "Certificate validity": "Valabilitatea certificatului",
+  "Serial number": "Număr de serie",
+};

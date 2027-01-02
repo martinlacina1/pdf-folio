@@ -1,0 +1,15 @@
+export default {
+  "Digital signatures": "Digitaaliset allekirjoitukset",
+  "Signed data verified": "Allekirjoitetut tiedot vahvistettu",
+  "Invalid signature": "Virheellinen allekirjoitus",
+  "Unable to verify": "Ei voida vahvistaa",
+  "Later changes": "Myöhemmät muutokset",
+  "Trusted system CA": "Järjestelmän luotettu varmentaja",
+  "Revocation": "Sulkutila",
+  "Revoked": "Suljettu",
+  "Not revoked": "Ei suljettu",
+  "Download revocation lists": "Lataa sulkulistat",
+  "Issuer": "Myöntäjä",
+  "Certificate validity": "Varmenteen voimassaolo",
+  "Serial number": "Sarjanumero",
+};

@@ -1,0 +1,15 @@
+export default {
+  "Digital signatures": "デジタル署名",
+  "Signed data verified": "署名済みデータを確認済み",
+  "Invalid signature": "無効な署名",
+  "Unable to verify": "検証できません",
+  "Later changes": "署名後の変更",
+  "Trusted system CA": "システムが信頼する認証局",
+  "Revocation": "失効状態",
+  "Revoked": "失効済み",
+  "Not revoked": "失効していません",
+  "Download revocation lists": "証明書失効リストをダウンロード",
+  "Issuer": "発行者",
+  "Certificate validity": "証明書の有効期間",
+  "Serial number": "シリアル番号",
+};

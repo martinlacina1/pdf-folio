@@ -1,0 +1,15 @@
+export default {
+  "Digital signatures": "Digitala signaturer",
+  "Signed data verified": "Signerade data verifierade",
+  "Invalid signature": "Ogiltig signatur",
+  "Unable to verify": "Kan inte verifiera",
+  "Later changes": "Senare ändringar",
+  "Trusted system CA": "Betrodd certifikatutfärdare i systemet",
+  "Revocation": "Återkallelse",
+  "Revoked": "Återkallat",
+  "Not revoked": "Inte återkallat",
+  "Download revocation lists": "Hämta spärrlistor",
+  "Issuer": "Utfärdare",
+  "Certificate validity": "Certifikatets giltighetstid",
+  "Serial number": "Serienummer",
+};

@@ -1,0 +1,15 @@
+export default {
+  "Digital signatures": "Firme digitali",
+  "Signed data verified": "Dati firmati verificati",
+  "Invalid signature": "Firma non valida",
+  "Unable to verify": "Verifica impossibile",
+  "Later changes": "Modifiche successive",
+  "Trusted system CA": "Autorità attendibile del sistema",
+  "Revocation": "Revoca",
+  "Revoked": "Revocato",
+  "Not revoked": "Non revocato",
+  "Download revocation lists": "Scarica elenchi di revoca",
+  "Issuer": "Emittente",
+  "Certificate validity": "Validità del certificato",
+  "Serial number": "Numero di serie",
+};

@@ -1,0 +1,15 @@
+export default {
+  "Digital signatures": "Nënshkrime digjitale",
+  "Signed data verified": "Të dhënat e nënshkruara u verifikuan",
+  "Invalid signature": "Nënshkrim i pavlefshëm",
+  "Unable to verify": "Nuk mund të verifikohet",
+  "Later changes": "Ndryshime të mëvonshme",
+  "Trusted system CA": "Autoritet i besuar i sistemit",
+  "Revocation": "Revokimi",
+  "Revoked": "E revokuar",
+  "Not revoked": "E parevokuar",
+  "Download revocation lists": "Shkarko listat e revokimit",
+  "Issuer": "Lëshuesi",
+  "Certificate validity": "Vlefshmëria e certifikatës",
+  "Serial number": "Numri serial",
+};

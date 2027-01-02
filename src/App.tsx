@@ -10,6 +10,7 @@ import {
 } from "./viewer";
 import { AnnotationEditorParamsType, AnnotationEditorType } from "pdfjs-dist";
 import { loadPdf, reorderPdf, thumbnailDataUrl, type PDFDocumentProxy } from "./pdf";
+import { SignaturePanel } from "./SignaturePanel";
 import { contentKey, getRecent, MAX_RECENT_FILE_BYTES, removeRecent, saveRecent, updateLastPage } from "./recent";
 import { readPdfBlob, readPdfResponse } from "./pdfInput";
 import { FIT_SCALES, readView, writeView, type ReadingView } from "./session";
@@ -57,6 +58,11 @@ const TOOL_MODES: Record<Tool, number> = {
   ink: AnnotationEditorType.INK,
   freetext: AnnotationEditorType.FREETEXT,
 };
+
+const HAND_SCROLL = new Map<string, ScrollToOptions>([
+  ["ArrowLeft", { left: -40 }], ["ArrowRight", { left: 40 }],
+  ["ArrowUp", { top: -40 }], ["ArrowDown", { top: 40 }],
+]);
 
 const TOOLS: { id: Tool; icon: IconName; label: string; key: string }[] = [
   { id: "select", icon: "cursor", label: "Select", key: "V" },
@@ -1312,6 +1318,11 @@ export default function App({ tabs, tabKey, upgradeNotes }: { tabs: DocumentTabs
         setSidebar((s) => !s);
       } else if (typing || mod || e.altKey) {
         return;
+      } else if (tool === "hand" && HAND_SCROLL.has(e.key) && !contentEditing && !dialog && !pending
+        && !e.shiftKey && !e.defaultPrevented && !target.closest("[role=dialog], [role=menu], [role=tab], [aria-expanded=true]")) {
+        // The toolbar can still have focus after choosing Hand.
+        e.preventDefault();
+        container?.scrollBy(HAND_SCROLL.get(e.key));
       } else if (selection && tool === "select" && /^h$/i.test(e.key)) {
         e.preventDefault();
         void quickHighlight(highlightColor);
@@ -1526,6 +1537,7 @@ export default function App({ tabs, tabKey, upgradeNotes }: { tabs: DocumentTabs
         </div>
       </header>
       {!focus && multipleTabs && <DocumentTabBar tabs={tabs} tabKey={tabKey} />}
+      {doc && <SignaturePanel key={doc.pdf.loadingTask.docId} pdf={doc.pdf} hidden={focus} changed={unsaved} />}
 
       <div className="body" id="reader-panel" role={!focus && multipleTabs ? "tabpanel" : undefined}
         aria-labelledby={!focus && multipleTabs ? "selected-document-tab" : undefined}>

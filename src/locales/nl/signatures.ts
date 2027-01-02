@@ -1,0 +1,15 @@
+export default {
+  "Digital signatures": "Digitale handtekeningen",
+  "Signed data verified": "Ondertekende gegevens geverifieerd",
+  "Invalid signature": "Ongeldige handtekening",
+  "Unable to verify": "Verificatie niet mogelijk",
+  "Later changes": "Latere wijzigingen",
+  "Trusted system CA": "Vertrouwde systeem-CA",
+  "Revocation": "Intrekking",
+  "Revoked": "Ingetrokken",
+  "Not revoked": "Niet ingetrokken",
+  "Download revocation lists": "Intrekkingslijsten downloaden",
+  "Issuer": "Uitgever",
+  "Certificate validity": "Geldigheid certificaat",
+  "Serial number": "Serienummer",
+};

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.18.0
+
+- **Digital signatures** shows who signed a PDF, which certificate they used and whether the signed data has changed. Folio flags later changes separately.
+- The desktop app checks the certificate chain against system authorities and checks supported revocation lists included in the signature. You can also download lists from the issuers shown in the panel.
+- **Hand** now scrolls the document with the arrow keys. The page scrollbar is wider and easier to see.
+
 ## 1.17.0
 
 - **Hand** in the toolbar moves the page by dragging, for large documents such as maps. Hold `Space` to use it from any tool, or drag with the middle mouse button.

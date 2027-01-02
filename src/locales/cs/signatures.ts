@@ -1,0 +1,15 @@
+export default {
+  "Digital signatures": "Digitální podpisy",
+  "Signed data verified": "Podepsaná data ověřena",
+  "Invalid signature": "Neplatný podpis",
+  "Unable to verify": "Nelze ověřit",
+  "Later changes": "Změny po podpisu",
+  "Trusted system CA": "Důvěryhodná systémová autorita",
+  "Revocation": "Zneplatnění",
+  "Revoked": "Zneplatněno",
+  "Not revoked": "Nenalezeno v seznamu zneplatněných certifikátů",
+  "Download revocation lists": "Stáhnout seznamy zneplatněných certifikátů",
+  "Issuer": "Vydavatel",
+  "Certificate validity": "Platnost certifikátu",
+  "Serial number": "Sériové číslo",
+};

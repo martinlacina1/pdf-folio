@@ -1,0 +1,15 @@
+export default {
+  "Digital signatures": "Цифрові підписи",
+  "Signed data verified": "Підписані дані перевірено",
+  "Invalid signature": "Недійсний підпис",
+  "Unable to verify": "Не вдалося перевірити",
+  "Later changes": "Подальші зміни",
+  "Trusted system CA": "Довірений центр сертифікації системи",
+  "Revocation": "Відкликання",
+  "Revoked": "Відкликано",
+  "Not revoked": "Не відкликано",
+  "Download revocation lists": "Завантажити списки відкликаних сертифікатів",
+  "Issuer": "Видавець",
+  "Certificate validity": "Строк дії сертифіката",
+  "Serial number": "Серійний номер",
+};

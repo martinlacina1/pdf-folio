@@ -1,0 +1,15 @@
+export default {
+  "Digital signatures": "Цифрови подписи",
+  "Signed data verified": "Подписаните данни са проверени",
+  "Invalid signature": "Невалиден подпис",
+  "Unable to verify": "Проверката е невъзможна",
+  "Later changes": "Последващи промени",
+  "Trusted system CA": "Доверен издател на системата",
+  "Revocation": "Отмяна",
+  "Revoked": "Отменен",
+  "Not revoked": "Не е отменен",
+  "Download revocation lists": "Изтегляне на списъците с отменени сертификати",
+  "Issuer": "Издател",
+  "Certificate validity": "Валидност на сертификата",
+  "Serial number": "Сериен номер",
+};

@@ -1,0 +1,15 @@
+export default {
+  "Digital signatures": "Signatures digitals",
+  "Signed data verified": "Dades signades verificades",
+  "Invalid signature": "Signatura no vàlida",
+  "Unable to verify": "No es pot verificar",
+  "Later changes": "Canvis posteriors",
+  "Trusted system CA": "Autoritat de confiança del sistema",
+  "Revocation": "Revocació",
+  "Revoked": "Revocat",
+  "Not revoked": "No revocat",
+  "Download revocation lists": "Baixa les llistes de revocació",
+  "Issuer": "Emissor",
+  "Certificate validity": "Validesa del certificat",
+  "Serial number": "Número de sèrie",
+};

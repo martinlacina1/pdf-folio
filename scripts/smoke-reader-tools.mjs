@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { deflateSync } from "node:zlib";
+import * as pki from "pkijs";
+import { Integer, Utf8String } from "asn1js";
 
 // A two-page form with a text field on its first page.
 function formPdf() {
@@ -24,6 +26,118 @@ function testPdf(objects) {
   });
   const size = objects.length + 1;
   return pdf + `xref\n0 ${size}\n0000000000 65535 f \n${entries.join("")}trailer\n<< /Size ${size} /Root 1 0 R >>\nstartxref\n${pdf.length}\n%%EOF`;
+}
+
+async function checkDigitalSignatures(app, page) {
+  const roots = await page.evaluate(async () => (await window.folioDesktop.certificateRoots()).length);
+  assert.ok(roots > 0, "Electron could not read system CAs");
+  assert.equal(await page.evaluate(() => window.folioDesktop.downloadCrl("file:///test.crl")), null);
+  console.log("ok  read system CAs and refused a local CRL file");
+  const keyPair = () => crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, false, ["sign", "verify"]);
+  const keys = await keyPair(), caKeys = await keyPair();
+  const ca = new pki.Certificate();
+  ca.version = 2;
+  ca.serialNumber = new Integer({ value: 1 });
+  ca.subject.typesAndValues.push(new pki.AttributeTypeAndValue({ type: "2.5.4.3", value: new Utf8String({ value: "Folio Test CA" }) }));
+  ca.issuer = ca.subject;
+  ca.notBefore.value = new Date(Date.now() - 60000);
+  ca.notAfter.value = new Date(Date.now() + 3600000);
+  ca.extensions = [new pki.Extension({ extnID: "2.5.29.19", critical: true,
+    extnValue: new pki.BasicConstraints({ cA: true }).toSchema().toBER() })];
+  await ca.subjectPublicKeyInfo.importKey(caKeys.publicKey);
+  await ca.sign(caKeys.privateKey, "SHA-256");
+  const address = "https://issuer.example/test.crl";
+  const points = new pki.CRLDistributionPoints({ distributionPoints: [new pki.DistributionPoint({
+    distributionPoint: [new pki.GeneralName({ type: 6, value: address })],
+  })] });
+  const cert = new pki.Certificate();
+  cert.version = 2;
+  cert.extensions = [new pki.Extension({ extnID: pki.id_CRLDistributionPoints, extnValue: points.toSchema().toBER() })];
+  cert.serialNumber = new Integer({ value: 42 });
+  cert.subject.typesAndValues.push(new pki.AttributeTypeAndValue({ type: "2.5.4.3", value: new Utf8String({ value: "Folio Test" }) }));
+  cert.issuer = ca.subject;
+  cert.notBefore.value = new Date(Date.now() - 60000);
+  cert.notAfter.value = ca.notAfter.value;
+  await cert.subjectPublicKeyInfo.importKey(keys.publicKey);
+  await cert.sign(caKeys.privateKey, "SHA-256");
+  async function list(revoked, expired = false, key = caKeys.privateKey) {
+    const crl = new pki.CertificateRevocationList({ version: 1, issuer: ca.subject,
+      thisUpdate: new pki.Time({ value: ca.notBefore.value }),
+      nextUpdate: new pki.Time({ value: expired ? new Date(Date.now() - 1000) : ca.notAfter.value }),
+    });
+    if (revoked) crl.revokedCertificates = [new pki.RevokedCertificate({ userCertificate: cert.serialNumber,
+      revocationDate: new pki.Time({ value: ca.notBefore.value }) })];
+    await crl.sign(key, "SHA-256");
+    return crl;
+  }
+  const cms = new pki.SignedData({
+    encapContentInfo: new pki.EncapsulatedContentInfo({ eContentType: pki.id_ContentType_Data }),
+    signerInfos: [new pki.SignerInfo({ sid: new pki.IssuerAndSerialNumber({ issuer: cert.issuer, serialNumber: cert.serialNumber }) })],
+    certificates: [cert, ca],
+  });
+  const placeholder = "0".repeat(4096);
+  const range = " ".repeat(32);
+  let pdf = testPdf([
+    "<< /Type /Catalog /Pages 2 0 R /AcroForm << /SigFlags 3 /Fields [4 0 R] >> >>",
+    "<< /Type /Pages /Count 1 /Kids [3 0 R] >>",
+    "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 300 300] /Resources << >> /Annots [4 0 R] >>",
+    "<< /Type /Annot /Subtype /Widget /FT /Sig /T (Approval) /Rect [0 0 0 0] /V 5 0 R >>",
+    `<< /Type /Sig /Filter /Adobe.PPKLite /SubFilter /adbe.pkcs7.detached /ByteRange [${range}] /Contents <${placeholder}> >>`,
+  ]);
+  const left = pdf.indexOf(placeholder) - 1, right = left + placeholder.length + 2;
+  pdf = pdf.replace(range, `0 ${left} ${right} ${pdf.length - right}`.padEnd(range.length));
+  await cms.sign(keys.privateKey, 0, "SHA-256", new TextEncoder().encode(pdf.slice(0, left) + pdf.slice(right)).buffer);
+  function withLists(...crls) {
+    cms.crls = crls;
+    const content = new pki.ContentInfo({ contentType: pki.id_ContentType_SignedData, content: cms.toSchema(true) });
+    return pdf.replace(placeholder, Buffer.from(content.toSchema().toBER()).toString("hex").padEnd(placeholder.length, "0"));
+  }
+  const signed = withLists();
+  const panel = page.locator(".digital-signatures");
+  assert.equal(await panel.count(), 0);
+  for (const [name, data, status, revocation] of [
+    ["Signed.pdf", signed, "Signed data verified"],
+    ["Updated.pdf", signed + "% further changes\n", "Signed data verified"],
+    ["Modified.pdf", signed.replace("300 300", "300 400"), "Invalid signature"],
+    ["Unsupported.pdf", signed.replace("adbe.pkcs7.detached", "test.pkcs7.detached"), "Unable to verify"],
+    ["Clear.pdf", withLists(await list(false)), "Signed data verified", "Not revoked"],
+    ["Revoked.pdf", withLists(await list(true)), "Signed data verified", "Revoked"],
+    ["Online.pdf", withLists(await list(false, true), await list(false, false, keys.privateKey)), "Signed data verified", "Unable to verify"],
+  ]) {
+    if (name === "Clear.pdf") {
+      // Only this disposable Electron process trusts the test CA. Never change the OS store.
+      await app.evaluate(({ ipcMain }, { root, crl, address }) => {
+        ipcMain.removeHandler("folio:certificate-roots");
+        ipcMain.removeHandler("folio:certificate-crl");
+        ipcMain.handle("folio:certificate-roots", () => [Buffer.from(root)]);
+        globalThis.crlRequests = [];
+        ipcMain.handle("folio:certificate-crl", (_, url) => {
+          globalThis.crlRequests.push(url);
+          return url === address ? Buffer.from(crl) : null;
+        });
+      }, { root: Array.from(new Uint8Array(ca.toSchema().toBER())),
+        crl: Array.from(new Uint8Array((await list(true)).toSchema().toBER())), address });
+    }
+    await app.evaluate(({ BrowserWindow }, file) => BrowserWindow.getAllWindows()[0].webContents.send(
+      "folio:open-file", { name: file.name, data: Buffer.from(file.data) }), { name, data });
+    await page.window.waitForFunction(name => document.title.startsWith(name), name);
+    await panel.locator("summary").click();
+    await panel.locator("article > span").filter({ hasText: status }).first().waitFor();
+    assert.equal(await panel.locator("article strong").innerText(), "Folio Test");
+    assert.equal(await panel.locator("code").innerText(), "2a");
+    assert.equal(await panel.locator("dd").nth(1).innerText(), revocation ? "Folio Test CA" : "Unable to verify");
+    assert.equal(await panel.locator("dd").nth(2).innerText(), revocation ?? "Unable to verify");
+    if (name === "Online.pdf") {
+      assert.deepEqual(await app.evaluate(() => globalThis.crlRequests), []);
+      await panel.getByRole("button", { name: "Download revocation lists" }).click();
+      await panel.locator("dd").filter({ hasText: "Revoked" }).waitFor();
+      assert.deepEqual(await app.evaluate(() => globalThis.crlRequests), [address]);
+    }
+    assert.equal(await panel.locator("summary").getByText("Later changes").count(), Number(name === "Updated.pdf"));
+    await page.keyboard.press("ControlOrMeta+w");
+    await panel.waitFor({ state: "detached" });
+  }
+  console.log("ok  signed data, system trust, embedded CRLs and optional issuer downloads");
 }
 
 async function checkScanSelection(app, page) {
@@ -401,7 +515,24 @@ export async function checkReaderTools(app, page, folder, shots) {
   await app.evaluate(({ BrowserWindow }, form) => BrowserWindow.getAllWindows()[0].webContents.send(
     "folio:open-file", { name: "Form.pdf", data: Buffer.from(form) }), formPdf());
   const field = page.locator(".textWidgetAnnotation input");
+  await field.waitFor();
+  await page.locator(".zoom-value").click();
+  await page.getByRole("menuitem", { name: "400%" }).click();
+  await page.getByRole("button", { name: "Hand", exact: true }).click();
+  const viewer = page.locator(".viewer-container");
+  await viewer.evaluate(el => el.scrollTo(0, 0));
+  for (const [key, x, y] of [["ArrowDown", 0, 40], ["ArrowRight", 40, 40], ["ArrowUp", 40, 0], ["ArrowLeft", 0, 0]]) {
+    await page.keyboard.press(key);
+    assert.deepEqual(await viewer.evaluate(el => [el.scrollLeft, el.scrollTop]), [x, y], key);
+  }
+  await page.locator(".zoom-value").click();
+  await page.getByRole("menuitem", { name: "Automatic" }).click();
   await field.fill("A filled field");
+  await field.press("Home");
+  await field.press("ArrowRight");
+  assert.equal(await field.evaluate(el => el.selectionStart), 1);
+  await page.getByRole("button", { name: "Select", exact: true }).click();
+  console.log("ok  Hand scrolls in four directions and leaves arrows available in form fields");
   const documents = page.getByRole("tablist", { name: "Open documents" });
   await documents.getByRole("button", { name: "Close Form.pdf, unsaved changes" }).waitFor();
   await page.keyboard.press("Control+Shift+Tab");
@@ -419,6 +550,7 @@ export async function checkReaderTools(app, page, folder, shots) {
   await page.getByTitle("Next page").click();
   assert.equal(await page.locator('.page[data-page-number="2"] .textWidgetAnnotation input').inputValue(), "A filled field");
   console.log("ok  the normal Save shortcut and Open reordered copy preserve filled form fields");
+  await checkDigitalSignatures(app, page);
   await checkScanSelection(app, page);
   await checkContentEditing(app, page, folder, shots);
 }

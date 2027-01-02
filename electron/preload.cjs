@@ -73,6 +73,8 @@ contextBridge.exposeInMainWorld("folioDesktop", {
     if (file.error) throw new Error(file.error);
     return { name: file.name, data: new Uint8Array(file.data) };
   },
+  certificateRoots: () => ipcRenderer.invoke("folio:certificate-roots"),
+  downloadCrl: url => ipcRenderer.invoke("folio:certificate-crl", url),
   getAppInfo: () => ipcRenderer.invoke("folio:app-info"),
   openInstallation: () => ipcRenderer.invoke("folio:open-installation"),
   setTheme: (theme) => ipcRenderer.send("folio:theme", theme),

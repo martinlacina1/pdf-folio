@@ -1,0 +1,15 @@
+export default {
+  "Digital signatures": "디지털 서명",
+  "Signed data verified": "서명된 데이터 확인됨",
+  "Invalid signature": "유효하지 않은 서명",
+  "Unable to verify": "확인할 수 없음",
+  "Later changes": "서명 후 변경 사항",
+  "Trusted system CA": "시스템이 신뢰하는 인증 기관",
+  "Revocation": "해지 상태",
+  "Revoked": "해지됨",
+  "Not revoked": "해지되지 않음",
+  "Download revocation lists": "인증서 해지 목록 다운로드",
+  "Issuer": "발급자",
+  "Certificate validity": "인증서 유효 기간",
+  "Serial number": "일련번호",
+};

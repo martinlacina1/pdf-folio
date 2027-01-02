@@ -8,6 +8,8 @@ interface UpdateStatus {
 
 // Present only when Folio runs as the desktop app (see electron/preload.cjs).
 interface FolioDesktop {
+  certificateRoots(): Promise<Uint8Array[]>;
+  downloadCrl(url: string): Promise<Uint8Array | null>;
   /** The UI language code ("en", "cs", "de", …), decided by the main process from the system language. */
   language?: string;
   /** `note` says where a converted Word document's PDF was saved. */

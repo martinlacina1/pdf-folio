@@ -1,0 +1,15 @@
+export default {
+  "Digital signatures": "数字签名",
+  "Signed data verified": "已验证签名数据",
+  "Invalid signature": "签名无效",
+  "Unable to verify": "无法验证",
+  "Later changes": "签名后有更改",
+  "Trusted system CA": "系统信任的证书颁发机构",
+  "Revocation": "吊销状态",
+  "Revoked": "已吊销",
+  "Not revoked": "未吊销",
+  "Download revocation lists": "下载证书吊销列表",
+  "Issuer": "颁发者",
+  "Certificate validity": "证书有效期",
+  "Serial number": "序列号",
+};
