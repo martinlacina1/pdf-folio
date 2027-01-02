@@ -207,7 +207,7 @@
       "category": "Office",
       "icon": "build/icon.png",
       "synopsis": "A simple, clean PDF reader",
-      "maintainer": "Forward Future <748450+mberman84@users.noreply.github.com>",
+      "maintainer": "martinlacina1 <martinlacina1@users.noreply.github.com>",
       "mimeTypes": [
         "application/pdf",
         "application/vnd.openxmlformats-officedocument.wordprocessingml.document",

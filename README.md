@@ -3,10 +3,15 @@
 Upravená verze PDF čtečky [Folio](https://github.com/Forward-Future/folio) s prostředím ve 27 jazycích.
 A modified version of the [Folio](https://github.com/Forward-Future/folio) PDF reader, translated into 27 languages.
 
-## Stažení (Windows)
+## Stažení / Download
 
 **[Stáhnout Folio-Setup.exe](https://github.com/martinlacina1/pdf-folio/releases/latest/download/Folio-Setup.exe)**
 · [Všechna vydání](https://github.com/martinlacina1/pdf-folio/releases)
+
+- [Windows portable](https://github.com/martinlacina1/pdf-folio/releases/latest/download/Folio-Portable.exe)
+- [macOS (Apple Silicon a Intel)](https://github.com/martinlacina1/pdf-folio/releases/latest/download/Folio-mac.dmg)
+- [Linux AppImage](https://github.com/martinlacina1/pdf-folio/releases/latest/download/Folio-linux-x86_64.AppImage)
+  · [Debian a Ubuntu](https://github.com/martinlacina1/pdf-folio/releases/latest/download/Folio-linux-amd64.deb)
 
 Instalátor není podepsaný certifikátem. Pokud Windows SmartScreen zobrazí varování, zvolte
 **Další informace → Přesto spustit**.
@@ -27,7 +32,11 @@ Instalátor není podepsaný certifikátem. Pokud Windows SmartScreen zobrazí v
 - **Lišta pro označený text** se otevře u kurzoru a tlačítko Kopírovat je vždy nejblíž kurzoru.
 - **Folio jako aplikace pro PDF**: instalátor ho zaregistruje do nabídky „Otevřít v programu“ a do Výchozích
   aplikací, s vlastní ikonou pro aplikaci i PDF soubory.
-- Automatické aktualizace jsou vypnuté, aby tuto verzi nepřepsalo oficiální vydání.
+- **Digitální podpisy** ukazují výsledek kontroly podepsaných dat, certifikát a změny po podpisu.
+  Desktopová aplikace kontroluje řetězec vůči systémovým autoritám. Seznamy zneplatněných certifikátů
+  načte z podpisu nebo je na požádání stáhne od uvedených vydavatelů.
+- V režimu **Ručička** lze posouvat dokument také šipkami.
+- Automatické aktualizace v aplikaci jsou vypnuté. Balíček pro Debian a Ubuntu přidá podepsaný zdroj APT tohoto forku.
 
 Pro sestavení s vlastními ikonami (bez commitu) vložte `icon.ico` a `icon.png` do složky `local/` a spusťte
 `npm run dist:win:local`.

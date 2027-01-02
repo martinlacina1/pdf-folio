@@ -1,9 +1,9 @@
 // Publish a new Folio version for Windows, macOS, and Linux:
-//   1. bump the version and tag it, then push the source and tag to Forward-Future/folio;
+//   1. bump the version and tag it, then push the source and tag to martinlacina1/pdf-folio;
 //   2. the "Release build" workflow (.github/workflows/release-build.yml) builds and checks the installers
 //      for every platform on GitHub Actions;
-//   3. this script downloads them and publishes a release on Forward-Future/folio-releases.
-// Installed copies pick the update up automatically (electron-updater reads latest*.yml from the release).
+//   3. this script downloads them and publishes a release on martinlacina1/pdf-folio.
+// This fork disables automatic in-app updates.
 //
 //   npm run release                      # 1.0.0 -> 1.0.1
 //   npm run release -- minor             # 1.0.0 -> 1.1.0
@@ -22,7 +22,7 @@ const args = process.argv.slice(2);
 const notesAt = args.indexOf("--notes");
 const notes = notesAt >= 0 ? args[notesAt + 1] : "";
 const publishOnly = args.includes("--publish-only");
-const bump = args.find((a, i) => !a.startsWith("--") && i !== notesAt + 1) || "patch";
+const bump = args.find((a, i) => !a.startsWith("--") && (notesAt < 0 || i !== notesAt + 1)) || "patch";
 if (!/^(patch|minor|major|\d+\.\d+\.\d+)$/.test(bump)) {
   console.error(`Unknown version bump "${bump}". Use patch, minor, major, or an exact version like 2.0.0.`);
   process.exit(1);
@@ -96,9 +96,9 @@ const body = [
   notes || `Folio ${version}.`,
   "",
   "## Download",
-  "- **Windows:** **Folio-Setup.exe** (updates itself), or **Folio-Portable.exe** to run without installing.",
-  "- **macOS:** **Folio-mac.dmg** (Apple Silicon and Intel). Developer ID builds update automatically. For ad-hoc builds, see the first-launch instructions in the [README](https://github.com/Forward-Future/folio#download).",
-  "- **Linux:** **Folio-linux-amd64.deb** for Ubuntu/Debian (after that, updates arrive with your system updates), or **Folio-linux-x86_64.AppImage** (updates itself) for other distributions.",
+  "- **Windows:** **Folio-Setup.exe**, or **Folio-Portable.exe** to run without installing.",
+  "- **macOS:** **Folio-mac.dmg** (Apple Silicon and Intel). This build is ad-hoc signed.",
+  "- **Linux:** **Folio-linux-amd64.deb** for Ubuntu/Debian (after that, updates arrive with your system updates), or **Folio-linux-x86_64.AppImage** for other distributions.",
 ].join("\n");
 const folder = mkdtempSync(path.join(tmpdir(), "folio-release-"));
 try {
@@ -108,7 +108,7 @@ try {
   writeFileSync(notesFile, body);
   verifyReleaseTag(api, tag, tagObject, commit);
   if (successfulAttempt(findBuild(), runId) !== attempt || getArtifactIds() !== ids) throw new Error("The build changed during download. Run --publish-only again.");
-  gh(["release", "create", tag, "--repo", RELEASES_REPO, "--title", `Folio ${version}`, "--notes-file", notesFile, ...files], { stdio: "inherit" });
+  gh(["release", "create", tag, "--verify-tag", "--repo", RELEASES_REPO, "--title", `Folio ${version}`, "--notes-file", notesFile, ...files], { stdio: "inherit" });
 } finally {
   rmSync(folder, { recursive: true, force: true });
 }
